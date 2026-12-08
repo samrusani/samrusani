@@ -14,8 +14,9 @@ Based in Europe.
 
 Recent merged work across Rust, TypeScript, Python, desktop agents, MCP tooling, CI, and reliability.
 
+- **MCP Registry and LeakPro** — [rejected incomplete repository metadata](https://github.com/modelcontextprotocol/registry/pull/1555) and [kept database passwords out of extractor output](https://github.com/aidotse/LeakPro/pull/480).
 - **Prefect and Pydantic AI Harness** — [supported Azure Container Instance guidance](https://github.com/PrefectHQ/prefect/pull/22830) and [FIFO-safe filesystem writes](https://github.com/pydantic/pydantic-ai-harness/pull/613).
-- **Hermes Agent** — [MoA preset controls](https://github.com/NousResearch/hermes-agent/pull/70283), [OAuth recovery](https://github.com/NousResearch/hermes-agent/pull/61951), and [updater permission handling](https://github.com/NousResearch/hermes-agent/pull/58754).
+- **Hermes Agent** — [fixed clipped desktop attachments](https://github.com/NousResearch/hermes-agent/pull/122034) (co-authored), [MoA preset controls](https://github.com/NousResearch/hermes-agent/pull/70283), [OAuth recovery](https://github.com/NousResearch/hermes-agent/pull/61951), and [updater permission handling](https://github.com/NousResearch/hermes-agent/pull/58754).
 - **OpenClaw** — [Control UI tool expansion](https://github.com/openclaw/openclaw/pull/74398), [cron session persistence](https://github.com/openclaw/openclaw/pull/65203), and [Bedrock attribution handling](https://github.com/openclaw/openclaw/pull/92991).
 - **OpenHuman** — [Claude CLI Windows reliability](https://github.com/tinyhumansai/openhuman/pull/5103), [MCP registry error handling](https://github.com/tinyhumansai/openhuman/pull/4716), and [approval-route race fixes](https://github.com/tinyhumansai/openhuman/pull/4786).
 - **Tari** — [dependency security updates](https://github.com/tari-project/tari/pull/7918), [Cucumber/JUnit dependency maintenance](https://github.com/tari-project/tari/pull/7915), and [desktop/node recovery fixes](https://github.com/tari-project/universe/pull/3327).
@@ -27,6 +28,7 @@ Recent merged work across Rust, TypeScript, Python, desktop agents, MCP tooling,
 
 ### Hermes Agent
 
+- [#81282 / #122034](https://github.com/NousResearch/hermes-agent/pull/122034) — Fixed attachment chips clipping beneath sticky messages in Hermes Desktop; [co-authored the merged fix](https://github.com/NousResearch/hermes-agent/commit/e0483a17d0c5e2b42190bf7d7ab0b7bbdd1e78bc).
 - [#59743 / #70283](https://github.com/NousResearch/hermes-agent/pull/70283) — Added persisted enable/disable controls for Desktop MoA presets.
 - [#60048 / #61951](https://github.com/NousResearch/hermes-agent/pull/61951) — Recovered provider runtime auth from shared OAuth state.
 - [#47884 / #58754](https://github.com/NousResearch/hermes-agent/pull/58754) — Prevented updater failure when `/Applications` is unwritable.
@@ -39,6 +41,8 @@ Recent merged work across Rust, TypeScript, Python, desktop agents, MCP tooling,
 
 ### OpenHuman
 
+- [#5644](https://github.com/tinyhumansai/openhuman/pull/5644) — Preserved actionable API errors across feedback screens, with focused regression tests.
+- [#5400](https://github.com/tinyhumansai/openhuman/pull/5400) — Kept subscriber registration retryable when the event bus wasn't ready.
 - [#5103](https://github.com/tinyhumansai/openhuman/pull/5103) — Moved large Claude prompts out of Windows argv and improved launch-failure diagnostics.
 - [#4786](https://github.com/tinyhumansai/openhuman/pull/4786) — Fixed approval cleanup races across chat and in-call routes.
 - [#4716](https://github.com/tinyhumansai/openhuman/pull/4716) — Added localized MCP registry failures with API and UI regressions.
@@ -63,6 +67,7 @@ Recent merged work across Rust, TypeScript, Python, desktop agents, MCP tooling,
 
 ### Tari
 
+- [universe #3340](https://github.com/tari-project/universe/pull/3340) — Started the wallet sync countdown when an estimate became available.
 - [tari #7918](https://github.com/tari-project/tari/pull/7918) — Removed a RustSec advisory with a narrow lockfile update.
 - [tari #7915](https://github.com/tari-project/tari/pull/7915) — Updated the Cucumber/JUnit dependency path to released crates.
 - [tari #7905](https://github.com/tari-project/tari/pull/7905) — Reduced base-node listening-state log noise with timed peer summaries.
@@ -75,6 +80,9 @@ Recent merged work across Rust, TypeScript, Python, desktop agents, MCP tooling,
 
 ### Other projects
 
+- [MCP Registry #1555](https://github.com/modelcontextprotocol/registry/pull/1555) — Rejected incomplete repository metadata while still allowing it to be omitted; added regression coverage.
+- [LeakPro #480](https://github.com/aidotse/LeakPro/pull/480) — Redacted PostgreSQL passwords from the extractor's printed options without changing how it connects.
+- [Haystack #12435](https://github.com/deepset-ai/haystack/pull/12435) — Enabled mypy coverage for fetcher tests and made the sync and async lifecycle mocks explicit.
 - [Governance #672](https://github.com/CarlMartinDahl/Governance/pull/672) — Prepared the repository for public collaboration by removing private references, anonymizing contract documentation, and adding contribution guidance.
 - [MiroFish #584](https://github.com/666ghj/MiroFish/pull/584) — Sampled long ontology input across the document instead of truncating from the front.
 - [MiroFish #588 / #731](https://github.com/666ghj/MiroFish/pull/731) — Added safe ARM64 Docker image builds.
@@ -82,7 +90,7 @@ Recent merged work across Rust, TypeScript, Python, desktop agents, MCP tooling,
 - [Scrapling #358](https://github.com/D4Vinci/Scrapling/pull/358) — Review contribution: caught a duplicate-request checkpoint edge case before merge.
 - [Scrapling #255](https://github.com/D4Vinci/Scrapling/pull/255) — Review contribution: prompted regression coverage for fingerprint kwargs and headers.
 - [Dify #35004](https://github.com/langgenius/dify/pull/35004) — Fixed a Visual Editor tab-switch failure caused by JSON Schema URL construction.
-- **OpenVPN** — [documented `--preresolve`](https://github.com/OpenVPN/openvpn/commit/032c13365d2f1d18fdfd4b87c2bc9042e0855d65) and clarified [`--float` UDP behavior](https://github.com/OpenVPN/openvpn/commit/fb863b6daa4f5a2033b937b60f9e93241546666d).
+- **OpenVPN** — [documented `--preresolve`](https://github.com/OpenVPN/openvpn/commit/032c13365d2f1d18fdfd4b87c2bc9042e0855d65) and clarified [`--float` UDP behavior](https://github.com/OpenVPN/openvpn/commit/401f629c6b01a4c8ed6e74c2e3e53fbc91078ec8).
 - **Hermes Agent** — Added outbound Matrix mention payloads in [#8464 / #16821](https://github.com/NousResearch/hermes-agent/pull/16821).
 
 </details>
