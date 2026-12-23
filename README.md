@@ -1,27 +1,40 @@
 # Sami Rusani
- 
-AI Strategy & Research | Frontier Technology Investor | Fund Manager
- 
-Founder of [900 Labs](https://900labs.ai), an AI research and acceleration institute. General Partner at Type3 Capital, Rusani Ventures, and Beyond the Bounds, with 100+ investments across frontier technology.
- 
-Currently completing an MSc in Finance and Investment Management while building AI infrastructure and applied research tools.
- 
-Based in Europe.
- 
----
- 
-## Open Source Contributions
 
-Recent merged work across Rust, TypeScript, Python, desktop agents, MCP tooling, CI, and reliability.
+I build tools for teams shipping AI agents. I focus on the failures that are hard to catch in a demo: a tool that stops receiving events after startup, a package that publishes with incomplete metadata, or a credential that ends up in a log.
 
-- **MCP Registry and LeakPro** — [rejected incomplete repository metadata](https://github.com/modelcontextprotocol/registry/pull/1555) and [kept database passwords out of extractor output](https://github.com/aidotse/LeakPro/pull/480).
-- **Prefect and Pydantic AI Harness** — [supported Azure Container Instance guidance](https://github.com/PrefectHQ/prefect/pull/22830) and [FIFO-safe filesystem writes](https://github.com/pydantic/pydantic-ai-harness/pull/613).
-- **Hermes Agent** — [fixed clipped desktop attachments](https://github.com/NousResearch/hermes-agent/pull/122034) (co-authored), [MoA preset controls](https://github.com/NousResearch/hermes-agent/pull/70283), [OAuth recovery](https://github.com/NousResearch/hermes-agent/pull/61951), and [updater permission handling](https://github.com/NousResearch/hermes-agent/pull/58754).
-- **OpenClaw** — [Control UI tool expansion](https://github.com/openclaw/openclaw/pull/74398), [cron session persistence](https://github.com/openclaw/openclaw/pull/65203), and [Bedrock attribution handling](https://github.com/openclaw/openclaw/pull/92991).
-- **OpenHuman** — [Claude CLI Windows reliability](https://github.com/tinyhumansai/openhuman/pull/5103), [MCP registry error handling](https://github.com/tinyhumansai/openhuman/pull/4716), and [approval-route race fixes](https://github.com/tinyhumansai/openhuman/pull/4786).
-- **Tari** — [dependency security updates](https://github.com/tari-project/tari/pull/7918), [Cucumber/JUnit dependency maintenance](https://github.com/tari-project/tari/pull/7915), and [desktop/node recovery fixes](https://github.com/tari-project/universe/pull/3327).
-- **MiroFish** — [long-document ontology sampling](https://github.com/666ghj/MiroFish/pull/584) and [ARM64 Docker build support](https://github.com/666ghj/MiroFish/pull/731).
-- **Paperclip and Scrapling** — [safe issue-list truncation metadata](https://github.com/paperclipai/paperclip/pull/4771), [safe Office attachment MIME handling](https://github.com/paperclipai/paperclip/pull/8562), and [custom Chromium paths for MCP browser tools](https://github.com/D4Vinci/Scrapling/pull/360).
+I founded [900 Labs](https://900labs.ai). I also invest in early-stage technology companies. If you’re building an agent or a developer platform, [get in touch](#get-in-touch).
+
+## Try something I helped build
+
+**[900API](https://github.com/900Labs/900API)** is a local-first API testing app from 900 Labs. You can try it without an API key or a server.
+
+In the [desktop app](https://github.com/900Labs/900API/releases/tag/v0.3.0), choose **REST → Try a local request → Send**. You’ll get a `200 OK` response and a JSON body from your own computer. Save the request to run it again offline.
+
+[Follow the offline walkthrough](https://github.com/900Labs/900API#try-it-offline)
+
+## Three fixes that shipped upstream
+
+### MCP Registry · Catch broken metadata before publication
+
+A server could publish a repository entry without a URL or source. I added validation that returns a specific error when either is missing. I kept the field optional so servers with no repository still publish. Tests cover both paths through the publish endpoint.
+
+[Merged change](https://github.com/modelcontextprotocol/registry/pull/1555) · [Code and tests](https://github.com/modelcontextprotocol/registry/pull/1555/files)
+
+### OpenHuman · Keep startup timing from disabling event handlers
+
+If a component tried to subscribe before the event bus was ready, the app recorded the work as complete. That component could miss events until restart. I made registration retryable until it succeeds, then checked that a second attempt can’t install duplicate handlers.
+
+[Merged change](https://github.com/tinyhumansai/openhuman/pull/5400) · [Code and tests](https://github.com/tinyhumansai/openhuman/pull/5400/files)
+
+### LeakPro · Keep database credentials out of logs
+
+A data extraction example printed its database password alongside ordinary settings. I changed the output to show `<redacted>` while preserving the other diagnostics and the password supplied to PostgreSQL. I checked the output with three synthetic passwords.
+
+[Merged change](https://github.com/aidotse/LeakPro/pull/480) · [Code](https://github.com/aidotse/LeakPro/pull/480/files)
+
+## Open source contributions
+
+I've also contributed to [Haystack](https://github.com/deepset-ai/haystack/pull/12435) and [Prefect](https://github.com/PrefectHQ/prefect/pull/22830), and co-authored a [Hermes Agent desktop fix](https://github.com/NousResearch/hermes-agent/pull/122034).
 
 <details>
 <summary><strong>Verified 2026 contribution record</strong></summary>
