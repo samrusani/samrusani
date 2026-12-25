@@ -4,13 +4,23 @@ I build tools for teams shipping AI agents. I focus on the failures that are har
 
 I founded [900 Labs](https://900labs.com). I also invest in early-stage technology companies. If you’re building an agent or a developer platform, [get in touch](#get-in-touch).
 
-## Try something I helped build
+## What I’m building
 
-**[900API](https://github.com/900Labs/900API)** is a local-first API testing app from 900 Labs. You can try it without an API key or a server.
+### [FiveFold](https://github.com/samrusani/FiveFold) · Can you trust your AI agent?
 
-In the [desktop app](https://github.com/900Labs/900API/releases/tag/v0.3.0), choose **REST → Try a local request → Send**. You’ll get a `200 OK` response and a JSON body from your own computer. Save the request to run it again offline.
+An agent reports that it placed one purchase order. The ledger shows two. The first order went through, but the reply never arrived, so the agent tried again.
 
-[Follow the offline walkthrough](https://github.com/900Labs/900API#try-it-offline)
+I built FiveFold to catch failures like this. It simulates procurement, interrupts agents mid-task and checks the ledger against what the agent reported. You can run the same scenario with and without a gateway that prevents the duplicate order.
+
+[See the two runs side by side](https://github.com/samrusani/FiveFold#what-demo-1-shows) · [Try it locally without a model key](https://github.com/samrusani/FiveFold/blob/main/docs/your-own-agent.md#quick-start)
+
+**[LLM Project Wiki](https://github.com/samrusani/llm-project-wiki) · Memory for coding agents**
+
+I adapted [Andrej Karpathy’s LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) for long-running software projects. It connects code to the decisions behind it and records when to revisit them. [See how a one-line CSV fix could break monthly reconciliation.](https://github.com/samrusani/llm-project-wiki/blob/main/EXAMPLE.md)
+
+**[LLM Personal Wiki](https://github.com/samrusani/llm-personal-wiki) · Memory you can read and correct**
+
+A Markdown wiki that helps a personal AI assistant distinguish lasting preferences from one-off exceptions. [Try the example: a workshop moves to the afternoon. Do you still need to fly?](https://github.com/samrusani/llm-personal-wiki/blob/main/EXAMPLE.md)
 
 ## Three fixes that shipped upstream
 
