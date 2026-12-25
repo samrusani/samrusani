@@ -2,7 +2,7 @@
 
 I build tools for teams shipping AI agents. I focus on the failures that are hard to catch in a demo: a tool that stops receiving events after startup, a package that publishes with incomplete metadata, or a credential that ends up in a log.
 
-I founded [900 Labs](https://900labs.ai). I also invest in early-stage technology companies. If you’re building an agent or a developer platform, [get in touch](#get-in-touch).
+I founded [900 Labs](https://900labs.com). I also invest in early-stage technology companies. If you’re building an agent or a developer platform, [get in touch](#get-in-touch).
 
 ## Try something I helped build
 
