@@ -22,7 +22,12 @@ I adapted [Andrej Karpathy’s LLM Wiki](https://gist.github.com/karpathy/442a6b
 
 A Markdown wiki that helps a personal AI assistant distinguish lasting preferences from one-off exceptions. [Try the example: a workshop moves to the afternoon. Do you still need to fly?](https://github.com/samrusani/llm-personal-wiki/blob/main/EXAMPLE.md)
 
-## Three fixes that shipped upstream
+## Five fixes that shipped upstream
+
+### OpenAI Cookbook · Make voice evaluations more reliable
+
+- **[Reject truncated WAV recordings (#3205)](https://github.com/openai/openai-cookbook/pull/3205).** I changed the audio reader to reject recordings with fewer frames than the WAV header declares, so evaluations no longer run on silently shortened audio.
+- **[Count each tool call once (#3221)](https://github.com/openai/openai-cookbook/pull/3221).** When a task required two calls to the same tool, one invocation could count for both. I fixed the progress and results summaries so each required call needs a distinct invocation.
 
 ### MCP Registry · Catch broken metadata before publication
 
